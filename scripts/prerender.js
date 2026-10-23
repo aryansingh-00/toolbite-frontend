@@ -71,8 +71,7 @@ async function prerender() {
       if (
         ['image', 'media'].includes(request.resourceType()) ||
         request.url().includes('google-analytics') ||
-        request.url().includes('googlesyndication') ||
-        request.url().includes('quge5.com')
+        request.url().includes('googlesyndication')
       ) {
         request.abort();
       } else {
