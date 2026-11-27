@@ -23,6 +23,18 @@ const SHOWCASE_PROJECTS = [
     bgGradient: 'from-amber-500 via-orange-600 to-red-600'
   },
   {
+    id: 'dressify',
+    title: 'Dressify — AI Clothes Changer & Virtual Fashion Styling',
+    category: 'mobile',
+    categoryLabel: 'Live Android Application',
+    isPlayStore: true,
+    desc: 'Dressify is an AI-driven fashion styling and virtual try-on mobile application engineered by ToolBite. It empowers users to visualize outfits, explore trendy fashion collections, and transform wardrobe looks with seamless native mobile performance.',
+    tags: ['AI Fashion', 'Virtual Try-On', 'Android App', 'Mobile Styling', 'Wardrobe Platform'],
+    link: 'https://play.google.com/store/apps/details?id=com.dressify.fashion&pcampaignid=web_share',
+    buttonText: 'Download on Google Play',
+    bgGradient: 'from-fuchsia-600 via-rose-500 to-pink-500'
+  },
+  {
     id: 'stylekat',
     title: 'Stylekat Salon — Appointment Booking Platform',
     category: 'web',

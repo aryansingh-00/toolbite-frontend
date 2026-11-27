@@ -93,7 +93,7 @@ const BecomeATester = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             
             {/* App Card 1: DailySpark */}
             <div className="bg-slate-900/80 backdrop-blur-xl border border-slate-800 p-6 sm:p-8 rounded-3xl flex flex-col justify-between">
@@ -192,6 +192,31 @@ const BecomeATester = () => {
                 className="w-full py-3.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg"
               >
                 <Download size={16} /> Download & Test Water Ring Toss
+              </a>
+            </div>
+
+            {/* App Card 5: Dressify */}
+            <div className="bg-slate-900/80 backdrop-blur-xl border border-pink-500/40 p-6 sm:p-8 rounded-3xl flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-pink-400 bg-pink-500/10 border border-pink-500/20 px-3 py-1 rounded-full">
+                    Active Android App
+                  </span>
+                  <span className="text-xs text-slate-400 font-medium">dressify</span>
+                </div>
+                <h3 className="text-xl font-bold text-white mb-2">Dressify — AI Fashion App</h3>
+                <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-6">
+                  Test AI-powered virtual try-on, automated clothing styling, wardrobe management, and seamless outfit transformations on Android.
+                </p>
+              </div>
+
+              <a
+                href="https://play.google.com/store/apps/details?id=com.dressify.fashion&pcampaignid=web_share"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg"
+              >
+                <Download size={16} /> Download & Test Dressify
               </a>
             </div>
 
