@@ -6,11 +6,12 @@
 import { writeFileSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import templates from '../src/data/templates.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-// ── Static data (mirrors src/data/tools.js, blogPosts.js, templates.js) ──────
-// We duplicate minimal info here to avoid ESM import issues with lucide-react icons.
+// ── Static data (mirrors src/data/tools.js, blogPosts.js, content.jsx) ───────
+// We maintain tool and blog slugs here to avoid bundling JSX/icon imports in Node scripts.
 
 const TOOL_SLUGS = [
   'word-counter',
@@ -34,7 +35,6 @@ const TOOL_SLUGS = [
   'brand-audit',
   'backlink-checker',
   'pdf-converter',
-  'resume-builder',
   'color-palette-generator',
   'glassmorphism-generator',
   'unit-converter',
@@ -55,15 +55,42 @@ const BLOG_SLUGS = [
   'career-change-resume-guide'
 ];
 
-const TEMPLATE_IDS = [
-  'tpl-001', 'tpl-002', 'tpl-003', 'tpl-004', 'tpl-005',
-  'tpl-006', 'tpl-007', 'tpl-008', 'tpl-009', 'tpl-010',
-  'tpl-011', 'tpl-012', 'tpl-013', 'tpl-014', 'tpl-015',
-  'tpl-016', 'tpl-017', 'tpl-018', 'tpl-019', 'tpl-020',
-  'tpl-021', 'tpl-022', 'tpl-023', 'tpl-024', 'tpl-025',
-  'tpl-026', 'tpl-027', 'tpl-028', 'tpl-029', 'tpl-030',
-  'tpl-031', 'tpl-032', 'tpl-033', 'tpl-034', 'tpl-035',
-  'tpl-036', 'tpl-037', 'tpl-038', 'tpl-039', 'tpl-040',
+const SERVICE_SLUGS = [
+  'app-development',
+  'web-development',
+  'ecommerce-development',
+  'ux-ui-redesign',
+  'portfolio-design',
+  'landing-page-design',
+  'branding-services',
+  'saas-development',
+  'web-maintenance',
+  'api-integration',
+  'data-analytics',
+  'auth-security',
+  'headless-cms',
+  'website-builder'
+];
+
+const PORTFOLIO_SLUGS = [
+  'dressify-ai-fashion-virtual-styling-app',
+  'dailyspark-daily-motivation-mindfulness',
+  'nexus-financial-operating-system',
+  'aura-premium-streetwear',
+  'quantix-ai-landing-platform',
+  'the-monarch-group',
+  'vitality-health-portal',
+  'visionary-studio-labs',
+  'stylekat-salon',
+  'bytesool',
+  'stride-habit-tracking',
+  'lumina-fine-dining',
+  'swiftcart-quick-commerce',
+  'nebula-cloud-infrastructure',
+  'zenith-luxury-automotive',
+  'orbit-space-logistics',
+  'terra-sustainable-energy',
+  'pulse-wearable-health'
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -92,7 +119,9 @@ const entries = [
   url('/partners',         '0.7', 'monthly'),
   url('/become-a-tester',  '0.8', 'weekly'),
   url('/portfolio',        '0.9', 'weekly'),
-  url('/services/website-builder', '0.8', 'monthly'),
+
+  // Commercial service landing pages
+  ...SERVICE_SLUGS.map(slug => url(`/services/${slug}`, '0.8', 'monthly')),
 
   // Legal pages
   url('/privacy-policy',   '0.3', 'yearly'),
@@ -106,8 +135,11 @@ const entries = [
   // All blog posts
   ...BLOG_SLUGS.map(slug => url(`/blog/${slug}`, '0.7', 'monthly')),
 
-  // All template detail pages
-  ...TEMPLATE_IDS.map(id => url(`/template/${id}`, '0.8', 'monthly')),
+  // All portfolio case studies
+  ...PORTFOLIO_SLUGS.map(slug => url(`/portfolio/${slug}`, '0.7', 'monthly')),
+
+  // All template detail pages (dynamically sourced from templates.js)
+  ...templates.map(t => url(`/template/${t._id}`, '0.8', 'monthly')),
 ];
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

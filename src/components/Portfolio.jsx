@@ -110,7 +110,7 @@ const Portfolio = () => {
 
                   <div className="mt-auto pt-6 border-t border-slate-100 flex items-center justify-between">
                     <Link
-                      to={`/portfolio/${project.title.toLowerCase().replace(/\s+/g, '-')}`}
+                      to={`/portfolio/${project.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}`}
                       className="inline-flex items-center gap-2 text-teal-600 font-bold hover:text-teal-700 transition-colors group/btn"
                     >
                       View Case Study

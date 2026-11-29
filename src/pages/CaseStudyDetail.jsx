@@ -9,8 +9,12 @@ const CaseStudyDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   
-  // Find project by slug (we'll use a simple slug logic)
-  const project = portfolioProjects.find(p => p.title.toLowerCase().replace(/\s+/g, '-') === id);
+  // Find project by slug (supports both clean slug and space-hyphenated titles)
+  const slugify = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  const project = portfolioProjects.find(p => 
+    p.title.toLowerCase().replace(/\s+/g, '-') === id ||
+    slugify(p.title) === id
+  );
 
   useEffect(() => {
     window.scrollTo(0, 0);
